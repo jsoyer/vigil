@@ -2,11 +2,8 @@
 
 import subprocess
 import time
-from pathlib import Path
-from unittest import mock
-from unittest.mock import MagicMock, patch, call
+from unittest.mock import MagicMock, patch
 
-import pytest
 
 import sys
 import os

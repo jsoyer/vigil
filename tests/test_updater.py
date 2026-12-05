@@ -12,7 +12,6 @@ from update import (
     is_dev_tag,
     find_latest_tag,
     validate_syntax,
-    extract_tarball,
 )
 
 

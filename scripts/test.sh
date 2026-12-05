@@ -109,6 +109,24 @@ case "${NTFY_RESULT}" in
     *)                log_error "Notification Ntfy echouee" ; ((ERRORS++)) ;;
 esac
 
+# --- Test 4b : Telegram notification ----------------------------------------
+log_info "Test des notifications Telegram..."
+TG_RESULT=$(PYTHONPATH="${SRC_DIR}" "${PYTHON}" -c "
+from notifier import _telegram
+if not _telegram.is_configured():
+    print('NOT_CONFIGURED')
+else:
+    from notifier import notify
+    results = notify('Test de notification Vigil')
+    print('OK' if results.get('telegram') else 'FAIL')
+" 2>/dev/null || echo "ERROR")
+
+case "${TG_RESULT}" in
+    "OK")             log_success "Notification Telegram envoyee" ;;
+    "NOT_CONFIGURED") log_warn "Telegram non configure (optionnel)" ;;
+    *)                log_error "Notification Telegram echouee" ; ((ERRORS++)) ;;
+esac
+
 # --- Test 5 : Reboot (if --reboot passed) -----------------------------------
 if [[ "${1:-}" == "--reboot" ]]; then
     if [[ $EUID -ne 0 ]]; then

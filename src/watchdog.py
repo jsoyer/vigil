@@ -97,12 +97,14 @@ def _configured_notification_channels() -> list[str]:
     Utilise au demarrage pour le garde-fou "aucun canal configure" (PRD
     Ntfy-first S6.4) et expose via /health, /api/state et /metrics.
     """
-    from notifier import _ntfy, _email
+    from notifier import _ntfy, _email, _telegram
     import mqtt_publisher
 
     channels: list[str] = []
     if _ntfy.is_configured():
         channels.append("ntfy")
+    if _telegram.is_configured():
+        channels.append("telegram")
     if _email.is_configured():
         channels.append("email")
     if mqtt_publisher.is_configured():
@@ -302,6 +304,12 @@ def main() -> None:
     # MQTT publisher (optional)
     mqtt = MqttPublisher(state_holder)
     mqtt.start()
+
+    # Telegram callback_query confirm listener (optional, fail-closed)
+    from telegram_bot import TelegramConfirmBot
+
+    telegram_bot = TelegramConfirmBot()
+    telegram_bot.start()
 
     # Alert escalation + cycle counters
     escalation = EscalationTracker()
@@ -595,6 +603,10 @@ def main() -> None:
 
         # --- Peer status + divergence detection ---
         peer_info = get_peer_info()
+        from notifier import _telegram as _tg_peer
+        _tg_peer.set_master_reachable(
+            peer_info.get("status") not in ("unreachable", "standalone")
+        )
 
         if failure_score > 0 or (
             peer_info["status"] not in ("standalone", "unreachable", "unknown")

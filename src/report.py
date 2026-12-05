@@ -1,6 +1,5 @@
 """Daily report -- generate summary stats from event history."""
 
-import logging
 from datetime import datetime, date
 
 from events import EventLog, REBOOT, REBOOT_FAILED, RECOVERY, ISP_OUTAGE
@@ -170,7 +169,6 @@ def calculate_monthly_sla(event_log: EventLog) -> dict:
 
     Returns dict with uptime_pct, downtime_minutes, month.
     """
-    from datetime import timedelta
 
     today = datetime.now().date()
     month_start = today.replace(day=1)
@@ -203,7 +201,7 @@ def calculate_monthly_sla(event_log: EventLog) -> dict:
     elif uptime_pct >= 99.0:
         tier = "99% (2 nines)"
     else:
-        tier = f"< 99%"
+        tier = "< 99%"
 
     return {
         "month": month_str,
@@ -244,7 +242,7 @@ def _parse_duration_to_minutes(dur: str) -> int:
 def format_weekly_report(report: dict) -> str:
     """Format a weekly report as notification text."""
     lines = [
-        f"Rapport hebdomadaire Vigil",
+        "Rapport hebdomadaire Vigil",
         f"Periode : {report['period']}",
         "",
         f"  Coupures : {report['outage_count']} ({report['outage_trend']})",

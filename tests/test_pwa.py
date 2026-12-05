@@ -2,7 +2,6 @@
 
 import json
 
-import pytest
 
 from src.pwa import MANIFEST_JSON, SERVICE_WORKER_JS
 

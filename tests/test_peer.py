@@ -1,6 +1,5 @@
 """Tests for peer.py -- peer coordination and reboot decision logic."""
 
-import json
 from unittest import mock
 
 from src.state import WatchdogState

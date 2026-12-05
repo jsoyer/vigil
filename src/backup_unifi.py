@@ -5,7 +5,6 @@ Only runs on the machine hosting the UniFi Network Server.
 """
 
 import logging
-import os
 import subprocess
 import time
 from dataclasses import dataclass

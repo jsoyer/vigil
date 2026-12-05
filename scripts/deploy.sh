@@ -205,17 +205,15 @@ log_success "Dependances installees"
 chown -R "${SERVICE_USER}:${SERVICE_USER}" "${INSTALL_DIR}"
 log_success "Permissions ajustees pour ${SERVICE_USER}"
 
-# --- Log file ----------------------------------------------------------------
-install -m 640 -o "${SERVICE_USER}" -g adm /dev/null /var/log/vigil.log 2>/dev/null || {
-    touch /var/log/vigil.log
-    chown "${SERVICE_USER}:adm" /var/log/vigil.log
-    chmod 640 /var/log/vigil.log
-}
+# --- Log directory -----------------------------------------------------------
+# Repertoire de logs cree par systemd (LogsDirectory=vigil) au demarrage ;
+# pre-cree ici pour les executions hors systemd et la rotation sans EROFS.
+install -d -m 750 -o "${SERVICE_USER}" -g adm /var/log/vigil 2>/dev/null || true
 # Repertoire d'etat des evenements : cree par systemd (StateDirectory=vigil)
 # au demarrage du service ; on le pre-cree ici pour les executions hors
 # systemd (mode dev, tests manuels).
 install -d -m 750 -o "${SERVICE_USER}" -g "${SERVICE_USER}" /var/lib/vigil 2>/dev/null || true
-log_success "Fichier de log cree : /var/log/vigil.log"
+log_success "Repertoire de log cree : /var/log/vigil"
 
 # --- Logrotate ---------------------------------------------------------------
 install -m 644 -o root -g root \
@@ -272,7 +270,7 @@ echo ""
 echo "  Commandes utiles :"
 echo "    sudo systemctl status ${SERVICE_NAME}"
 echo "    sudo journalctl -u ${SERVICE_NAME} -f"
-echo "    sudo tail -f /var/log/vigil.log"
+echo "    sudo tail -f /var/log/vigil/vigil.log"
 echo ""
 echo "  Test SSH rapide :"
 echo "    sudo ./scripts/test.sh"

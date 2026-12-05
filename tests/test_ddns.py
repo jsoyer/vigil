@@ -2,7 +2,6 @@
 
 from unittest import mock
 
-import pytest
 
 from src.ddns_cloudflare import (
     get_public_ip,

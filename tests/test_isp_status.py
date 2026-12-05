@@ -244,7 +244,7 @@ class TestCheckSingleIsp:
         mock_urlopen.return_value = _make_mock_response("<html>ok</html>")
         result = _check_single_isp("Free", "https://free.fr", [])
         # Should parse as ISO datetime without raising
-        from datetime import datetime, timezone
+        from datetime import datetime
 
         dt = datetime.fromisoformat(result.checked_at)
         assert dt.tzinfo is not None

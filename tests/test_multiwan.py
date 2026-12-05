@@ -1,9 +1,7 @@
 """Tests for src/multiwan.py"""
 
-from unittest import mock
-from unittest.mock import MagicMock, patch, PropertyMock
+from unittest.mock import MagicMock, patch
 
-import pytest
 
 import sys
 import os

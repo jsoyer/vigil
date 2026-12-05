@@ -1,4 +1,4 @@
-/var/log/vigil.log {
+/var/log/vigil/vigil.log /var/log/vigil.log {
     daily
     rotate 14
     compress

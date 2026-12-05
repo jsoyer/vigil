@@ -33,7 +33,11 @@ PrivateTmp=yes
 ProtectSystem=strict
 ProtectHome=tmpfs
 ReadOnlyPaths=/opt/vigil
-ReadWritePaths=/var/log/vigil.log
+# Repertoire de logs inscriptible (/var/log/vigil) : requis par
+# RotatingFileHandler (os.rename vigil.log -> vigil.log.1 echoue en EROFS
+# sous ProtectSystem=strict si seul un fichier est dans ReadWritePaths).
+LogsDirectory=vigil
+Environment=LOG_FILE=/var/log/vigil/vigil.log
 # Repertoire d'etat inscriptible (/var/lib/vigil) : requis par la
 # persistance des evenements (ecriture atomique .tmp + rename, qui
 # necessite un repertoire inscriptible, pas seulement un fichier).

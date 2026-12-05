@@ -1,6 +1,5 @@
 """Tests for events.py -- EventLog ring buffer and persistence."""
 
-import json
 
 import pytest
 

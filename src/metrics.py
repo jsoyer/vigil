@@ -9,11 +9,13 @@ def _configured_notification_channels_count() -> int:
     Duplique volontairement notifier._dispatch (read-only pour ce sprint) --
     petite fonction pure, coherente avec http_server._configured_notification_channels.
     """
-    from notifier import _ntfy, _email
+    from notifier import _ntfy, _email, _telegram
     import mqtt_publisher
 
     count = 0
     if _ntfy.is_configured():
+        count += 1
+    if _telegram.is_configured():
         count += 1
     if _email.is_configured():
         count += 1

@@ -1,8 +1,6 @@
 """Tests for report.py -- daily report generation."""
 
-from datetime import date
 
-import pytest
 
 from src.events import EventLog, REBOOT, REBOOT_FAILED, RECOVERY, ISP_OUTAGE
 from src.report import (

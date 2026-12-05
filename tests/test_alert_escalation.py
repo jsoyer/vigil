@@ -1,9 +1,7 @@
 """Tests for alert_escalation.py -- EscalationTracker logic."""
 
-import time
 from unittest import mock
 
-import pytest
 
 from src.alert_escalation import EscalationTracker
 

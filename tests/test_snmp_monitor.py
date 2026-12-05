@@ -1,10 +1,8 @@
 """Tests for src/snmp_monitor.py"""
 
 import subprocess
-from unittest import mock
 from unittest.mock import MagicMock, patch
 
-import pytest
 
 import sys
 import os

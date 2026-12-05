@@ -1,7 +1,5 @@
 """Tests for notifier package -- types, channels, dispatch."""
 
-import json
-from io import BytesIO
 from unittest import mock
 
 import pytest

@@ -29,12 +29,14 @@ def _configured_notification_channels() -> list[str]:
     petite fonction pure sans dependance vers watchdog.py pour eviter un
     import circulaire (watchdog importe start_http_server).
     """
-    from notifier import _ntfy, _email
+    from notifier import _ntfy, _email, _telegram
     import mqtt_publisher
 
     channels: list[str] = []
     if _ntfy.is_configured():
         channels.append("ntfy")
+    if _telegram.is_configured():
+        channels.append("telegram")
     if _email.is_configured():
         channels.append("email")
     if mqtt_publisher.is_configured():
@@ -877,21 +879,42 @@ def _publish_confirm_actions(
     d'injection que `set_event_log`), pour que
     `managed_devices.py` reste agnostique du canal (jamais d'import direct de
     `_ntfy` la-bas). No-op si Ntfy n'est pas configure. Ne leve jamais."""
+    sent = False
     try:
         from notifier import _ntfy
 
-        if not _ntfy.is_configured():
-            return False
-        return _ntfy.send_confirm_actions(
-            label=label,
-            warning=warning,
-            warning_reason=warning_reason,
-            action=action,
-            token=token,
-        )
+        if _ntfy.is_configured():
+            sent = (
+                _ntfy.send_confirm_actions(
+                    label=label,
+                    warning=warning,
+                    warning_reason=warning_reason,
+                    action=action,
+                    token=token,
+                )
+                or sent
+            )
     except Exception as e:
         logging.warning("Ntfy: echec publication des boutons de confirmation -- %s", e)
-        return False
+    try:
+        from notifier import _telegram
+
+        if _telegram.is_configured():
+            sent = (
+                _telegram.send_confirm_actions(
+                    label=label,
+                    warning=warning,
+                    warning_reason=warning_reason,
+                    action=action,
+                    token=token,
+                )
+                or sent
+            )
+    except Exception as e:
+        logging.warning(
+            "Telegram: echec publication des boutons de confirmation -- %s", e
+        )
+    return sent
 
 
 def start_http_server(

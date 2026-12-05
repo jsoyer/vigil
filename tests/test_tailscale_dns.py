@@ -2,10 +2,8 @@
 
 import json
 import time
-from unittest import mock
-from unittest.mock import MagicMock, patch, call
+from unittest.mock import MagicMock, patch
 
-import pytest
 
 import sys
 import os
@@ -357,7 +355,6 @@ class TestSyncTailscaleDnsScenarios:
         cf_response = {"success": True, "result": {"id": "newid"}}
         cf_req = cf_request_side_effect or MagicMock(return_value=cf_response)
 
-        patches = _patch_configured()
         with (
             patch("tailscale_dns.TAILSCALE_API_KEY", "key"),
             patch("tailscale_dns.TAILSCALE_TAILNET", "net"),

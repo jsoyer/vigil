@@ -232,6 +232,37 @@ NTFY_TOKEN: str = os.getenv("NTFY_TOKEN", "")
 # permettre de couper le bruit operationnel sans perdre les alertes de ligne.
 NTFY_TOPIC_OPS: str = os.getenv("NTFY_TOPIC_OPS", "vigil-ops")
 
+def _get_optional_int_env(name: str) -> int | None:
+    """Lit un entier optionnel depuis l'environnement (vide -> None)."""
+    raw = os.getenv(name, "").strip()
+    if not raw:
+        return None
+    try:
+        return int(raw)
+    except ValueError:
+        logging.warning("Variable %s invalide (%r) -- ignoree", name, raw)
+        return None
+
+
+# ---------------------------------------------
+# NOTIFICATIONS TELEGRAM (optionnel -- migration ntfy -> Telegram)
+# ---------------------------------------------
+# Jeton BotFather propre a l'instance (1 bot par routeur : dijon-master,
+# dijon-slave, nice-master, nice-slave). Ne jamais journaliser cette valeur.
+TELEGRAM_BOT_TOKEN: str = os.getenv("TELEGRAM_BOT_TOKEN", "")
+# Chat ID du groupe prive Telegram (ex: -1001234567890)
+TELEGRAM_CHAT_ID: str = os.getenv("TELEGRAM_CHAT_ID", "")
+# Identifiant du sujet forum (message_thread_id) : "Vigil - Dijon" ou "Vigil - Nice".
+# Vide = envoi sans sujet (chat direct ou groupe sans sujets).
+TELEGRAM_THREAD_ID: int | None = _get_optional_int_env("TELEGRAM_THREAD_ID")
+# User ID Telegram autorise a cliquer les boutons de confirmation (callback_query).
+# Fail-closed : sans cet ID, le listener callback_query ne demarre pas.
+TELEGRAM_ALLOWED_USER_ID: int | None = _get_optional_int_env(
+    "TELEGRAM_ALLOWED_USER_ID"
+)
+TELEGRAM_TIMEOUT: int = _get_int_env("TELEGRAM_TIMEOUT", default=10, minimum=2)
+TELEGRAM_MIN_LEVEL: str = os.getenv("TELEGRAM_MIN_LEVEL", "INFO")
+
 # ---------------------------------------------
 # NOTIFICATIONS EMAIL SMTP (optionnel)
 # ---------------------------------------------

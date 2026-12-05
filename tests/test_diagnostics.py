@@ -2,9 +2,8 @@
 
 from unittest import mock
 
-import pytest
 
-from src.diagnostics import run_traceroute, _parse_traceroute, TracerouteResult
+from src.diagnostics import run_traceroute, _parse_traceroute
 
 
 SAMPLE_TRACEROUTE_FULL = """\

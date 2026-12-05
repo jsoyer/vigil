@@ -1,6 +1,5 @@
 """Alert escalation -- if no acknowledgement after N minutes, notify via a different channel."""
 
-import logging
 import time
 
 from config import (

@@ -9,6 +9,7 @@ from notifier._types import Level, NotificationContext, NotificationChannel
 from config import (
     NTFY_MIN_LEVEL,
     SMTP_MIN_LEVEL,
+    TELEGRAM_MIN_LEVEL,
 )
 
 
@@ -40,10 +41,11 @@ def _get_channels() -> tuple[tuple[str, NotificationChannel, str], ...]:
     (PRD Ntfy-first S5, demantelement complet cf. INVARIANTS.md). MQTT/Home
     Assistant n'a jamais fait partie de ce tuple : c'est un canal de
     telemetrie separe (mqtt_publisher.py), pas un canal `notify()`."""
-    from notifier import _ntfy, _email
+    from notifier import _ntfy, _email, _telegram
 
     return (
         ("ntfy", _ntfy, NTFY_MIN_LEVEL),
+        ("telegram", _telegram, TELEGRAM_MIN_LEVEL),
         ("email", _email, SMTP_MIN_LEVEL),
     )
 

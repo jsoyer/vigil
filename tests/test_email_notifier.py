@@ -3,7 +3,6 @@
 import smtplib
 from unittest import mock
 
-import pytest
 
 from src.notifier._types import Level, NotificationContext
 

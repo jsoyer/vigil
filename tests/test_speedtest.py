@@ -3,7 +3,6 @@
 import urllib.error
 from unittest import mock
 
-import pytest
 
 from src.speedtest import SpeedtestResult, run_speedtest, _TEST_URLS
 

@@ -5,7 +5,7 @@ import json
 import pytest
 
 from src.state import WatchdogState, StateHolder
-from src.history import HistoryBuffer, DataPoint
+from src.history import HistoryBuffer
 
 
 class TestWatchdogState:
